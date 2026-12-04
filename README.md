@@ -78,8 +78,12 @@ the other trackers draw on the same 10 GB. Three things keep this site small:
   Fonts files as before, so a build needs no network and the fonts are cached
   for a year.
 
-At 280 briefs the export is about 45 MB (it was 225 MB). Each brief's share
-image is about 45 KB, the one part that still grows with every brief.
+At 280 briefs the export is about 45 MB (it was 225 MB). Each new brief adds
+its exported HTML page (about 126 KB at Day 280) and its share image (about
+45 KB): roughly 170 KB together. The charts inside a page are bounded (a year of
+bars, about 200 points per clock line), so a page stops growing with the
+archive; after that its size varies only with the brief's own text (the largest
+so far is 145 KB, and CI fails a page over 200 KB).
 
 ## Source rules
 

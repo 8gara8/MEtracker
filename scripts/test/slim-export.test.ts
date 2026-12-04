@@ -4,7 +4,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { MAX_SPARK_BARS, bucketRanges, thinMax, thinMinMax } from '../../lib/spark';
-import { PAGE_BUDGET_BYTES, pageProblems, plainPages, slimExport, stripScripts } from '../slim-export';
+import {
+  PAGE_BUDGET_BYTES,
+  isPlainPagePath,
+  pageProblems,
+  plainPages,
+  routerLinksToPlainPages,
+  slimExport,
+  stripScripts,
+} from '../slim-export';
 
 const PAGE = (body = '<article><p>Brief</p></article>', extra = '') =>
   `<!DOCTYPE html><html><head>` +
@@ -129,32 +137,58 @@ test('trend charts thin long histories to a fixed size and keep spikes', () => {
   assert.ok(line.every((p, k) => k === 0 || p.i > line[k - 1].i));
 });
 
+test('isPlainPagePath is exactly the home page and /brief/ paths', () => {
+  for (const p of ['/', '/?x=1', '/#top', '/brief/', '/brief/2026-12-04-day-280', '/brief/2026-12-04-day-280#s2']) {
+    assert.equal(isPlainPagePath(p), true, p);
+  }
+  for (const p of ['/archive', '/clocks', '/casualties', '/timeline', '/about', '/archive/', '/briefing', '/brief', '/api/brief/x', '']) {
+    assert.equal(isPlainPagePath(p), false, p);
+  }
+});
+
+test('routerLinksToPlainPages flags router and Link navigation to a plain page, and allows the other routes', () => {
+  // These are the routes that still ship their navigation data.
+  assert.deepEqual(routerLinksToPlainPages("router.push('/archive');"), []);
+  assert.deepEqual(routerLinksToPlainPages("router.replace('/clocks');"), []);
+  assert.deepEqual(routerLinksToPlainPages('router.prefetch("/casualties");'), []);
+  assert.deepEqual(routerLinksToPlainPages('<Link href="/archive" className="x">Archive</Link>'), []);
+  assert.deepEqual(routerLinksToPlainPages("<Link href={'/clocks'}>Clocks</Link>"), []);
+  assert.deepEqual(routerLinksToPlainPages("router.push('/briefing');"), []);
+  assert.deepEqual(routerLinksToPlainPages('router.push(href);'), []);
+  // These would ask for a .txt file that slim-export deleted.
+  assert.deepEqual(routerLinksToPlainPages("router.push('/');"), ['router call to "/"']);
+  assert.deepEqual(routerLinksToPlainPages('router.replace("/");'), ['router call to "/"']);
+  assert.deepEqual(routerLinksToPlainPages('router.push(`/brief/${slug}`);'), ['router call to "/brief/"']);
+  assert.deepEqual(routerLinksToPlainPages("router.prefetch('/brief/2026-12-04-day-280');"), [
+    'router call to "/brief/2026-12-04-day-280"',
+  ]);
+  assert.deepEqual(routerLinksToPlainPages('useRouter().push("/")'), ['router call to "/"']);
+  assert.deepEqual(routerLinksToPlainPages('<Link href="/">Today</Link>'), ['<Link href="/">']);
+  assert.deepEqual(routerLinksToPlainPages('<Link href={`/brief/${b.slug}`} className="x">'), ['<Link href="/brief/">']);
+  // Both kinds in one file, with an allowed one between them.
+  assert.deepEqual(
+    routerLinksToPlainPages("router.push('/archive'); router.push('/'); <Link href='/brief/x'>"),
+    ['<Link href="/brief/x">', 'router call to "/"'],
+  );
+});
+
 test('nothing in the site navigates to a plain page through the client router', () => {
-  // Brief pages and the home page have no page-data (.txt) files, so next/link and
-  // router.push to them would request a file that does not exist. This reads the source,
-  // so it catches a literal target; a computed href (as in MastheadNav) is not seen.
+  // Reads the source of app/ and components/, so it catches a literal target; a computed
+  // href (as in MastheadNav, which renders its "Today" tab as a plain <a>) is not seen.
   const root = path.resolve(__dirname, '../..');
-  const sources: string[] = [];
-  for (const dir of ['app', 'components']) {
-    const walk = (d: string) => {
-      for (const e of fs.readdirSync(path.join(root, d), { withFileTypes: true })) {
-        const rel = path.join(d, e.name);
-        if (e.isDirectory()) walk(rel);
-        else if (/\.tsx?$/.test(e.name)) sources.push(rel);
-      }
-    };
-    walk(dir);
-  }
-  const plainTarget = /^[`'"]\/(brief(\/|[`'"$]|$))?[`'"]?/;
   const offenders: string[] = [];
-  for (const rel of sources) {
-    const text = fs.readFileSync(path.join(root, rel), 'utf8');
-    for (const m of text.matchAll(/<Link\b[^>]*?\bhref=\{?\s*([`'"][^`'"]*)/g)) {
-      if (/^[`'"]\/(brief[/`'"$]?.*)?$/.test(m[1])) offenders.push(`${rel}: <Link href=${m[1]}…>`);
+  const walk = (d: string) => {
+    for (const e of fs.readdirSync(path.join(root, d), { withFileTypes: true })) {
+      const rel = path.join(d, e.name);
+      if (e.isDirectory()) walk(rel);
+      else if (/\.tsx?$/.test(e.name)) {
+        for (const hit of routerLinksToPlainPages(fs.readFileSync(path.join(root, rel), 'utf8'))) {
+          offenders.push(`${rel}: ${hit}`);
+        }
+      }
     }
-    for (const m of text.matchAll(/\b(?:router|useRouter\(\))\s*\.\s*(?:push|replace|prefetch)\(\s*([`'"][^`'")]*)/g)) {
-      if (plainTarget.test(m[1])) offenders.push(`${rel}: router call to ${m[1]}…`);
-    }
-  }
+  };
+  walk('app');
+  walk('components');
   assert.deepEqual(offenders, [], 'use a plain <a href> or window.location.assign for plain pages');
 });

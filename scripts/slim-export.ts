@@ -72,6 +72,37 @@ export function plainPages(outDir: string): string[] {
   return ['index', ...briefs];
 }
 
+/**
+ * True for a URL path that is a plain page: the home page ("/") and brief pages
+ * ("/brief/..."). Other routes (/archive, /clocks, ...) keep their scripts and
+ * page data, so the client router can open them.
+ */
+export function isPlainPagePath(urlPath: string): boolean {
+  const p = urlPath.split(/[?#]/)[0];
+  return p === '/' || p.startsWith('/brief/');
+}
+
+/**
+ * Client-router navigations in a source file that target a plain page: a
+ * next/link <Link href> or router.push/replace/prefetch whose target is a string
+ * literal (a template literal counts up to its first ${...}). Plain pages have no
+ * page-data (.txt) file, so the router would request one that does not exist.
+ * A computed target (as in MastheadNav) is not seen. Returns one line per hit.
+ */
+export function routerLinksToPlainPages(source: string): string[] {
+  const hits: string[] = [];
+  const literal = '[`\'"]([^`\'"$]*)';
+  for (const m of source.matchAll(new RegExp(`<Link\\b[^>]*?\\bhref=\\{?\\s*${literal}`, 'g'))) {
+    if (isPlainPagePath(m[1])) hits.push(`<Link href="${m[1]}">`);
+  }
+  for (const m of source.matchAll(
+    new RegExp(`\\b(?:router|useRouter\\(\\))\\s*\\.\\s*(?:push|replace|prefetch)\\(\\s*${literal}`, 'g'),
+  )) {
+    if (isPlainPagePath(m[1])) hits.push(`router call to "${m[1]}"`);
+  }
+  return hits;
+}
+
 function sizeOfTree(dir: string): number {
   let total = 0;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
