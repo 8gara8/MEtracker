@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -51,9 +52,35 @@ test('every preloaded font is declared in fonts.css', () => {
   for (const p of preloaded) assert.ok(declared.has(p), `${p} is preloaded but not declared`);
 });
 
-test('font files have not been edited in place (woff2 signature)', () => {
-  for (const file of fs.readdirSync(path.join(ROOT, 'public/fonts')).filter((f) => f.endsWith('.woff2'))) {
-    const head = fs.readFileSync(path.join(ROOT, 'public/fonts', file)).subarray(0, 4).toString('latin1');
-    assert.equal(head, 'wOF2', `${file} is not a woff2 file`);
+test('font files match SHA256SUMS: they are served with a one-year immutable cache, so never edit one in place', () => {
+  const dir = path.join(ROOT, 'public/fonts');
+  const listed = new Map(
+    fs
+      .readFileSync(path.join(dir, 'SHA256SUMS'), 'utf8')
+      .trim()
+      .split('\n')
+      .map((line) => {
+        const [sum, file] = line.split(/\s+/);
+        return [file, sum] as const;
+      }),
+  );
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.woff2'));
+  assert.deepEqual([...listed.keys()].sort(), files.sort(), 'SHA256SUMS and the woff2 files differ');
+  for (const file of files) {
+    const bytes = fs.readFileSync(path.join(dir, file));
+    assert.equal(bytes.subarray(0, 4).toString('latin1'), 'wOF2', `${file} is not a woff2 file`);
+    const sum = createHash('sha256').update(bytes).digest('hex');
+    assert.equal(
+      sum,
+      listed.get(file),
+      `${file} changed. Visitors may hold the old copy for a year: add the new font under a new file name instead.`,
+    );
   }
+});
+
+test('the licence text ships with the fonts', () => {
+  const ofl = fs.readFileSync(path.join(ROOT, 'public/fonts/OFL.txt'), 'utf8');
+  assert.match(ofl, /SIL OPEN FONT LICENSE Version 1\.1/);
+  assert.match(ofl, /Newsreader Project Authors/);
+  assert.match(ofl, /IBM Corp\./);
 });

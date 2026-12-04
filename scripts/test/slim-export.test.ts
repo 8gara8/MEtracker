@@ -116,6 +116,10 @@ test('trend charts thin long histories to a fixed size and keep spikes', () => {
   const bars = thinMax(long);
   assert.equal(bars.length, MAX_SPARK_BARS);
   assert.ok(bars.includes(99));
+  // The newest bar is the latest day itself, never the highest of a merged pair.
+  assert.equal(thinMax([...Array.from({ length: MAX_SPARK_BARS }, () => 10), 50, 20]).at(-1), 20);
+  assert.equal(thinMax([...Array.from({ length: 998 }, () => 10), 50, 20]).at(-1), 20);
+  assert.equal(thinMax([5, 6, 7, 8], 1).length, 1);
   const line = thinMinMax(long, 100);
   assert.ok(line.length <= 202);
   assert.ok(line.some((p) => p.i === 500 && p.v === 99));
@@ -123,4 +127,34 @@ test('trend charts thin long histories to a fixed size and keep spikes', () => {
   assert.equal(line[0].i, 0);
   assert.equal(line.at(-1)?.i, 999);
   assert.ok(line.every((p, k) => k === 0 || p.i > line[k - 1].i));
+});
+
+test('nothing in the site navigates to a plain page through the client router', () => {
+  // Brief pages and the home page have no page-data (.txt) files, so next/link and
+  // router.push to them would request a file that does not exist. This reads the source,
+  // so it catches a literal target; a computed href (as in MastheadNav) is not seen.
+  const root = path.resolve(__dirname, '../..');
+  const sources: string[] = [];
+  for (const dir of ['app', 'components']) {
+    const walk = (d: string) => {
+      for (const e of fs.readdirSync(path.join(root, d), { withFileTypes: true })) {
+        const rel = path.join(d, e.name);
+        if (e.isDirectory()) walk(rel);
+        else if (/\.tsx?$/.test(e.name)) sources.push(rel);
+      }
+    };
+    walk(dir);
+  }
+  const plainTarget = /^[`'"]\/(brief(\/|[`'"$]|$))?[`'"]?/;
+  const offenders: string[] = [];
+  for (const rel of sources) {
+    const text = fs.readFileSync(path.join(root, rel), 'utf8');
+    for (const m of text.matchAll(/<Link\b[^>]*?\bhref=\{?\s*([`'"][^`'"]*)/g)) {
+      if (/^[`'"]\/(brief[/`'"$]?.*)?$/.test(m[1])) offenders.push(`${rel}: <Link href=${m[1]}…>`);
+    }
+    for (const m of text.matchAll(/\b(?:router|useRouter\(\))\s*\.\s*(?:push|replace|prefetch)\(\s*([`'"][^`'")]*)/g)) {
+      if (plainTarget.test(m[1])) offenders.push(`${rel}: router call to ${m[1]}…`);
+    }
+  }
+  assert.deepEqual(offenders, [], 'use a plain <a href> or window.location.assign for plain pages');
 });

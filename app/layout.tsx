@@ -5,14 +5,13 @@ import './fonts.css';
 import './globals.css';
 
 // The fonts are files in public/fonts (see app/fonts.css), not fetched from
-// Google at build time. These are the Latin subsets that every page uses.
+// Google at build time. These are the Latin files that nearly every page uses
+// (Plex Mono 300 and 500 are rare: they load on demand like the other subsets).
 const PRELOADED_FONTS = [
   'newsreader-var-latin.woff2',
   'newsreader-italic-var-latin.woff2',
   'plex-sans-var-latin.woff2',
-  'plex-mono-300-latin.woff2',
   'plex-mono-400-latin.woff2',
-  'plex-mono-500-latin.woff2',
   'plex-mono-600-latin.woff2',
 ];
 
