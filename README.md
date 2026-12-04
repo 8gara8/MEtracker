@@ -50,10 +50,36 @@ npm run dev               # site at http://localhost:3000
 npm run validate-brief content/briefs/<slug>.mdx   # one brief, with link checks
 npm run validate:ci       # every brief from day 68, offline
 npm run typecheck
-npm run build             # runs build:data first
+npm run build             # build:data, next build, then slim-export (see below)
 npm test                  # pipeline unit tests
 npm run daily -- --dry-run   # full morning run without commit or push
 ```
+
+## Keeping the deployment small
+
+Vercel Hobby gives the whole team 10 GB of Deployment Storage and keeps the
+last three production builds, so what `out/` weighs is paid three times, and
+the other trackers draw on the same 10 GB. Three things keep this site small:
+
+- **Trend charts are bounded** (`lib/spark.ts`). A brief page draws each
+  sparkline from every earlier brief, so unbounded charts made each page, and
+  the whole build, grow with the archive. Bar charts are one SVG path and show
+  at most a year of bars (older days share a bar showing their highest value);
+  clock lines keep at most about 200 points (each stretch's low and high).
+- **Brief pages and the home page are plain HTML** (`scripts/slim-export.ts`,
+  run by `npm run build`). `next build` stores each page three times: the HTML,
+  the same content in `<script>` tags for hydration, and a `.txt` file for
+  client-side navigation. Those pages have nothing interactive, so the step
+  removes the scripts and the `.txt` files. Links to them are plain `<a>`, not
+  `next/link` (see `MastheadNav` and `app/archive/page.tsx`); keep it that way.
+  The step fails the build if a plain page has no brief in it, no stylesheet or
+  no `opengraph-image`, and in CI if a page is over 200 KB.
+- **Fonts are self-hosted** (`app/fonts.css`, `public/fonts/`), the same Google
+  Fonts files as before, so a build needs no network and the fonts are cached
+  for a year.
+
+At 280 briefs the export is about 45 MB (it was 225 MB). Each brief's share
+image is about 45 KB, the one part that still grows with every brief.
 
 ## Source rules
 

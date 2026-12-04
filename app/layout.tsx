@@ -1,30 +1,20 @@
 import type { Metadata } from 'next';
-import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { Masthead } from '@/components/layout/Masthead';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import './fonts.css';
 import './globals.css';
 
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  variable: '--font-newsreader',
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-});
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  variable: '--font-plex-sans',
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  variable: '--font-plex-mono',
-  weight: ['300', '400', '500', '600'],
-  display: 'swap',
-});
+// The fonts are files in public/fonts (see app/fonts.css), not fetched from
+// Google at build time. These are the Latin subsets that every page uses.
+const PRELOADED_FONTS = [
+  'newsreader-var-latin.woff2',
+  'newsreader-italic-var-latin.woff2',
+  'plex-sans-var-latin.woff2',
+  'plex-mono-300-latin.woff2',
+  'plex-mono-400-latin.woff2',
+  'plex-mono-500-latin.woff2',
+  'plex-mono-600-latin.woff2',
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -46,10 +36,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}
-    >
+    <html lang="en">
+      <head>
+        {PRELOADED_FONTS.map((f) => (
+          <link
+            key={f}
+            rel="preload"
+            href={`/fonts/${f}`}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
+      </head>
       <body className="min-h-screen bg-paper-bg text-paper-ink">
         <div className="mx-auto max-w-page px-[14px] py-4 md:px-6 md:py-[22px] xl:px-11 xl:py-7">
           <Masthead />
