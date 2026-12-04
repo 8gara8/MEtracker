@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { getAllBriefs } from '@/lib/briefs';
 import { SectionRule } from '@/components/design/SectionRule';
 import { Pill } from '@/components/design/Pill';
@@ -35,7 +34,9 @@ export default function ArchivePage() {
             <div className="col-pct">C/F 30d</div>
           </div>
           {briefs.map((b) => (
-            <Link
+            // Brief pages are bare HTML with no client-navigation data
+            // (scripts/slim-export.ts), so this is a plain link.
+            <a
               key={b.slug}
               href={`/brief/${b.slug}`}
               className="archive-row border-b border-paper-rule-soft border-l-[3px] border-l-transparent px-[14px] py-3 transition-colors hover:border-l-accent hover:bg-paper-card"
@@ -58,7 +59,7 @@ export default function ArchivePage() {
               <div className="col-pct font-mono text-[13px] tabular text-paper-ink-soft">
                 {b.frontmatter.ceasefire_probability_30d}%
               </div>
-            </Link>
+            </a>
           ))}
         </div>
       )}

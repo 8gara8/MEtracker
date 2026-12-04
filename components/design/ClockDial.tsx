@@ -8,6 +8,7 @@ import {
   toneColor,
   trajArrow,
 } from '@/lib/design-tokens';
+import { thinMinMax } from '@/lib/spark';
 
 export function ClockDial({
   clockKey,
@@ -100,22 +101,19 @@ export function ClockDial({
           {(() => {
             const max = 5;
             const min = 0;
-            const n = sparkData.length - 1;
-            const path = sparkData
-              .map((s, i) => {
-                const x = (i / n) * 120;
-                const y = 16 - ((s - min) / (max - min)) * 14;
-                return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
-              })
-              .join(' ');
+            // One line and one row of dots, each a single path. Past 100 days
+            // neighbouring days are thinned, keeping each stretch's low and high.
+            const pts = thinMinMax(sparkData);
+            const last = sparkData.length - 1;
+            const px = (i: number) => +((i / last) * 120).toFixed(1);
+            const py = (s: number) => +(16 - ((s - min) / (max - min)) * 14).toFixed(1);
+            const line = pts.map((p, k) => `${k === 0 ? 'M' : 'L'}${px(p.i)} ${py(p.v)}`).join('');
+            // A zero-length stroke with round caps is a dot of the stroke's width (r 1.2).
+            const dots = pts.map((p) => `M${px(p.i)} ${py(p.v)}h0`).join('');
             return (
               <>
-                <path d={path} fill="none" stroke={color} strokeWidth={1.2} />
-                {sparkData.map((s, i) => {
-                  const x = (i / n) * 120;
-                  const y = 16 - ((s - min) / (max - min)) * 14;
-                  return <circle key={i} cx={x} cy={y} r={1.2} fill={color} />;
-                })}
+                <path d={line} fill="none" stroke={color} strokeWidth={1.2} />
+                <path d={dots} fill="none" stroke={color} strokeWidth={2.4} strokeLinecap="round" />
               </>
             );
           })()}

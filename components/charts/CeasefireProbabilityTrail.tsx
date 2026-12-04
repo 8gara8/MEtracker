@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
 import type { EscalationHistoryEntry } from '@/lib/types';
 import { COLORS } from '@/lib/design-tokens';
 
@@ -20,7 +19,6 @@ export function CeasefireProbabilityTrail({
   data: EscalationHistoryEntry[];
   slugByDay: Record<number, string>;
 }) {
-  const router = useRouter();
   const trail = data.slice(-WINDOW_DAYS);
 
   if (trail.length === 0) {
@@ -94,7 +92,9 @@ export function CeasefireProbabilityTrail({
               key={i}
               className={slug ? 'cursor-pointer' : ''}
               onClick={() => {
-                if (slug) router.push(`/brief/${slug}`);
+                // A full page load: brief pages are plain HTML (see scripts/slim-export.ts), so the
+                // router would ask for a page-data file that no longer exists.
+                if (slug) window.location.assign(`/brief/${slug}`);
               }}
             >
               <title>{`Day ${p.b.day} · ${p.b.date} · ${p.b.ceasefire_probability_30d}%`}</title>

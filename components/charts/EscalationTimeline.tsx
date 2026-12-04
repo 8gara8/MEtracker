@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
 import type { EscalationHistoryEntry } from '@/lib/types';
 import { COLORS } from '@/lib/design-tokens';
 
@@ -31,7 +30,6 @@ export function EscalationTimeline({
   data: EscalationHistoryEntry[];
   slugByDay: Record<number, string>;
 }) {
-  const router = useRouter();
   const W = 1000;
   const H = 260;
   const pad = { l: 50, r: 24, t: 30, b: 40 };
@@ -95,7 +93,9 @@ export function EscalationTimeline({
               key={i}
               className={slug ? 'cursor-pointer' : ''}
               onClick={() => {
-                if (slug) router.push(`/brief/${slug}`);
+                // A full page load: brief pages are plain HTML (see scripts/slim-export.ts), so the
+                // router would ask for a page-data file that no longer exists.
+                if (slug) window.location.assign(`/brief/${slug}`);
               }}
             >
               <circle
