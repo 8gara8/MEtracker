@@ -83,22 +83,39 @@ export function isPlainPagePath(urlPath: string): boolean {
 }
 
 /**
+ * Whether a navigation target written in source is a plain page. `text` is what
+ * the literal holds before it ends. A `complete` literal ends at its closing
+ * quote, so `text` is the whole path. An incomplete one is a template literal
+ * cut at its first ${...}, so `text` is only a prefix and the rest is computed:
+ * "/brief/" followed by anything is still a brief page, and a prefix with a
+ * "?" or "#" has its path fully written, but a bare "/" prefix (as in
+ * `/${tab}`) could become any route, so it is not the home page.
+ */
+function targetIsPlainPage(text: string, complete: boolean): boolean {
+  if (complete || /[?#]/.test(text)) return isPlainPagePath(text);
+  return text.startsWith('/brief/');
+}
+
+/**
  * Client-router navigations in a source file that target a plain page: a
  * next/link <Link href> or router.push/replace/prefetch whose target is a string
- * literal (a template literal counts up to its first ${...}). Plain pages have no
+ * or template literal, judged by targetIsPlainPage. Plain pages have no
  * page-data (.txt) file, so the router would request one that does not exist.
- * A computed target (as in MastheadNav) is not seen. Returns one line per hit.
+ * A target that is only computed (as in MastheadNav), or a template that starts
+ * with a computed part after a bare "/" (`/${tab}`), is not seen. Returns one
+ * line per hit.
  */
 export function routerLinksToPlainPages(source: string): string[] {
   const hits: string[] = [];
-  const literal = '[`\'"]([^`\'"$]*)';
+  // An opening quote, the text up to the next quote or ${, and what ended it.
+  const literal = '[`\'"]([^`\'"$]*)([`\'"]?)';
   for (const m of source.matchAll(new RegExp(`<Link\\b[^>]*?\\bhref=\\{?\\s*${literal}`, 'g'))) {
-    if (isPlainPagePath(m[1])) hits.push(`<Link href="${m[1]}">`);
+    if (targetIsPlainPage(m[1], m[2] !== '')) hits.push(`<Link href="${m[1]}">`);
   }
   for (const m of source.matchAll(
     new RegExp(`\\b(?:router|useRouter\\(\\))\\s*\\.\\s*(?:push|replace|prefetch)\\(\\s*${literal}`, 'g'),
   )) {
-    if (isPlainPagePath(m[1])) hits.push(`router call to "${m[1]}"`);
+    if (targetIsPlainPage(m[1], m[2] !== '')) hits.push(`router call to "${m[1]}"`);
   }
   return hits;
 }

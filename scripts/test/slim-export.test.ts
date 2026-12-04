@@ -172,6 +172,28 @@ test('routerLinksToPlainPages flags router and Link navigation to a plain page, 
   );
 });
 
+test('a computed route that starts with "/" is not the home page, but "/" and /brief/ targets are still flagged', () => {
+  // `tab` typed as 'archive' | 'clocks' can only reach routes that keep their navigation data.
+  assert.deepEqual(routerLinksToPlainPages('const tab: "archive" | "clocks" = x; router.push(`/${tab}`);'), []);
+  assert.deepEqual(routerLinksToPlainPages('router.replace(`/${tab}`);'), []);
+  assert.deepEqual(routerLinksToPlainPages('router.prefetch(`/${tab}/details`);'), []);
+  assert.deepEqual(routerLinksToPlainPages('<Link href={`/${tab}`}>Open</Link>'), []);
+  // A closed "/" is the home page, however it is quoted.
+  assert.deepEqual(routerLinksToPlainPages("router.push('/');"), ['router call to "/"']);
+  assert.deepEqual(routerLinksToPlainPages('router.push("/");'), ['router call to "/"']);
+  assert.deepEqual(routerLinksToPlainPages('router.push(`/`);'), ['router call to "/"']);
+  assert.deepEqual(routerLinksToPlainPages('<Link href={`/`}>Today</Link>'), ['<Link href="/">']);
+  // A query or hash after the "/" is written out, so the path is the home page.
+  assert.deepEqual(routerLinksToPlainPages('router.push(`/?tab=${tab}`);'), ['router call to "/?tab="']);
+  assert.deepEqual(routerLinksToPlainPages("router.push('/#top');"), ['router call to "/#top"']);
+  // /brief/ plus a computed part is always a brief page.
+  assert.deepEqual(routerLinksToPlainPages('router.push(`/brief/${slug}`);'), ['router call to "/brief/"']);
+  assert.deepEqual(routerLinksToPlainPages('router.push(`/brief/${slug}#s2`);'), ['router call to "/brief/"']);
+  assert.deepEqual(routerLinksToPlainPages('<Link href={`/brief/${b.slug}`}>x</Link>'), ['<Link href="/brief/">']);
+  // The other routes stay allowed, written out or computed.
+  assert.deepEqual(routerLinksToPlainPages("router.push('/archive'); router.replace(`/clocks`);"), []);
+});
+
 test('nothing in the site navigates to a plain page through the client router', () => {
   // Reads the source of app/ and components/, so it catches a literal target; a computed
   // href (as in MastheadNav, which renders its "Today" tab as a plain <a>) is not seen.
