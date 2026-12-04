@@ -7,7 +7,8 @@
   "scripts": {
     "build:data": "tsx scripts/build-data.ts",
     "prebuild": "npm run build:data",
-    "build": "next build",
+    "build": "next build && tsx scripts/slim-export.ts",
+    "slim-export": "tsx scripts/slim-export.ts",
     "dev": "next dev",
     "start": "next start",
     "lint": "next lint",

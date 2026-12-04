@@ -1,0 +1,126 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { MAX_SPARK_BARS, bucketRanges, thinMax, thinMinMax } from '../../lib/spark';
+import { PAGE_BUDGET_BYTES, pageProblems, plainPages, slimExport, stripScripts } from '../slim-export';
+
+const PAGE = (body = '<article><p>Brief</p></article>', extra = '') =>
+  `<!DOCTYPE html><html><head>` +
+  `<link rel="preload" href="/fonts/a.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>` +
+  `<link rel="stylesheet" href="/_next/static/css/a.css" data-precedence="next"/>` +
+  `<link rel="preload" href="/_next/static/chunks/a.js" as="script" fetchPriority="low"/>` +
+  `<link rel="modulepreload" href="/_next/static/chunks/b.js"/>` +
+  `<script src="/_next/static/chunks/a.js" async=""></script>` +
+  `</head><body>${body}${extra}` +
+  `<script>self.__next_f.push([1,"<article>copy</article>"])</script></body></html>`;
+
+function exportTree(files: Record<string, string>): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'slim-'));
+  for (const [name, content] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+    fs.writeFileSync(path.join(dir, name), content);
+  }
+  return dir;
+}
+
+const TREE = {
+  'index.html': PAGE(),
+  'index.txt': 'rsc',
+  'about.html': PAGE(),
+  'about.txt': 'rsc',
+  'brief/2026-12-04-day-280.html': PAGE(),
+  'brief/2026-12-04-day-280.txt': 'rsc',
+  'brief/2026-12-04-day-280/opengraph-image': 'png',
+};
+
+test('stripScripts removes scripts and script preloads, and keeps fonts, stylesheet and content', () => {
+  const out = stripScripts(PAGE());
+  assert.doesNotMatch(out, /<script/i);
+  assert.doesNotMatch(out, /as="script"/);
+  assert.doesNotMatch(out, /modulepreload/);
+  assert.match(out, /as="font"/);
+  assert.match(out, /rel="stylesheet"/);
+  assert.match(out, /<article><p>Brief<\/p><\/article>/);
+  assert.ok(out.length < PAGE().length / 2);
+});
+
+test('pageProblems accepts a good page and names what is wrong with a bad one', () => {
+  assert.deepEqual(pageProblems(stripScripts(PAGE())), []);
+  assert.deepEqual(pageProblems(PAGE()), ['still has a <script>']);
+  assert.match(pageProblems(stripScripts(PAGE('<main></main>')))[0], /no <article>/);
+  assert.match(pageProblems('<html><article></article></html>')[0], /no stylesheet/);
+  assert.match(pageProblems(stripScripts(PAGE()).slice(0, -10)).join(), /does not end with <\/html>/);
+});
+
+test('slimExport slims the home page and brief pages, and leaves other pages alone', () => {
+  const dir = exportTree(TREE);
+  const report = slimExport(dir);
+  assert.equal(report.pages, 2);
+  assert.deepEqual(report.problems, []);
+  assert.deepEqual(report.overBudget, []);
+  for (const f of ['index.html', 'brief/2026-12-04-day-280.html']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(dir, f), 'utf8'), /<script/i);
+  }
+  assert.ok(!fs.existsSync(path.join(dir, 'index.txt')));
+  assert.ok(!fs.existsSync(path.join(dir, 'brief/2026-12-04-day-280.txt')));
+  assert.match(fs.readFileSync(path.join(dir, 'about.html'), 'utf8'), /<script/);
+  assert.ok(fs.existsSync(path.join(dir, 'about.txt')));
+  assert.ok(fs.existsSync(path.join(dir, 'brief/2026-12-04-day-280/opengraph-image')));
+  assert.ok(report.bytesAfter < report.bytesBefore);
+});
+
+test('slimExport can run twice', () => {
+  const dir = exportTree(TREE);
+  slimExport(dir);
+  const again = slimExport(dir);
+  assert.deepEqual(again.problems, []);
+  assert.equal(again.bytesAfter, again.bytesBefore);
+});
+
+test('slimExport reports a missing brief, a missing share image and a page over budget', () => {
+  const noArticle = exportTree({ ...TREE, 'index.html': PAGE('<main></main>') });
+  assert.match(slimExport(noArticle).problems.join(), /index\.html has no <article>/);
+
+  const noImage = exportTree({ ...TREE });
+  fs.rmSync(path.join(noImage, 'brief/2026-12-04-day-280/opengraph-image'));
+  assert.match(slimExport(noImage).problems.join(), /has no share image/);
+
+  const big = exportTree({ ...TREE, 'brief/2026-12-04-day-280.html': PAGE('<article>' + 'x'.repeat(PAGE_BUDGET_BYTES) + '</article>') });
+  const report = slimExport(big);
+  assert.deepEqual(report.problems, []);
+  assert.match(report.overBudget[0], /2026-12-04-day-280\.html is 2\d\d KB, over the 200 KB budget/);
+  assert.equal(report.largest.page, 'brief/2026-12-04-day-280.html');
+});
+
+test('slimExport refuses a folder that is not an export', () => {
+  assert.throws(() => slimExport(exportTree({ 'x.txt': '' })), /run "next build" first/);
+});
+
+test('plainPages lists the home page and every brief', () => {
+  assert.deepEqual(plainPages(exportTree(TREE)), ['index', 'brief/2026-12-04-day-280']);
+  assert.deepEqual(plainPages(exportTree({ 'index.html': PAGE() })), ['index']);
+});
+
+test('trend charts thin long histories to a fixed size and keep spikes', () => {
+  assert.deepEqual(bucketRanges(5, 10), [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]]);
+  assert.deepEqual(bucketRanges(10, 4), [[0, 2], [2, 5], [5, 7], [7, 10]]);
+
+  const short = [1, 2, 3];
+  assert.equal(thinMax(short), short);
+  assert.equal(thinMax(Array.from({ length: MAX_SPARK_BARS }, () => 1)).length, MAX_SPARK_BARS);
+  assert.deepEqual(thinMinMax(short, 100), [{ i: 0, v: 1 }, { i: 1, v: 2 }, { i: 2, v: 3 }]);
+
+  const long = Array.from({ length: 1000 }, (_, i) => (i === 500 ? 99 : i === 777 ? -5 : 1));
+  const bars = thinMax(long);
+  assert.equal(bars.length, MAX_SPARK_BARS);
+  assert.ok(bars.includes(99));
+  const line = thinMinMax(long, 100);
+  assert.ok(line.length <= 202);
+  assert.ok(line.some((p) => p.i === 500 && p.v === 99));
+  assert.ok(line.some((p) => p.i === 777 && p.v === -5));
+  assert.equal(line[0].i, 0);
+  assert.equal(line.at(-1)?.i, 999);
+  assert.ok(line.every((p, k) => k === 0 || p.i > line[k - 1].i));
+});
