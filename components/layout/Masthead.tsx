@@ -4,6 +4,7 @@ import { getLatestBrief } from '@/lib/briefs';
 import { loadIndex } from '@/lib/data-aggregation';
 import { Stamp } from '@/components/design/Stamp';
 import { MastheadNav } from './MastheadNav';
+import { TrackerRow } from './TrackerRow';
 
 export function Masthead() {
   const latest = getLatestBrief();
@@ -17,6 +18,7 @@ export function Masthead() {
 
   return (
     <div className="mb-2">
+      <TrackerRow />
       <div className="mb-[10px] flex flex-wrap items-center gap-x-5 gap-y-2 border-b-[3px] border-double border-paper-rule pb-[10px] md:items-baseline">
         <div
           className="flex-1 whitespace-nowrap font-display text-[22px] font-semibold text-paper-ink md:flex-none md:text-[26px]"
