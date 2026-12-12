@@ -74,6 +74,9 @@ the other trackers draw on the same 10 GB. Three things keep this site small:
   `next/link` (see `MastheadNav` and `app/archive/page.tsx`); keep it that way.
   The step fails the build if a plain page has no brief in it, no stylesheet or
   no `opengraph-image`, and in CI if a page is over 200 KB.
+  The bar at the top of every page that links the four trackers
+  (`components/layout/TrackerRow.tsx`, addresses in `lib/trackers.ts`) is plain
+  server-rendered `<a>` tags for the same reason.
 - **Fonts are self-hosted** (`app/fonts.css`, `public/fonts/`), the same Google
   Fonts files as before, so a build needs no network and the fonts are cached
   for a year.
