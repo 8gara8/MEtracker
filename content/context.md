@@ -1,79 +1,74 @@
 # Rolling Context
 
-Last updated by: morning brief 2026-12-17 (Day 293)
-Last brief day: 293
-Last brief date: 2026-12-17
-Gap note: no brief for Day 207 (2026-09-22) or Day 271 (2026-11-25); Day 272 carried Day 271 with `gap_acknowledged: true`. No gap on Days 273-293.
-Day-count rule: Day N = (Taipei date − 2026-02-28) + 1. Take the date from Taipei time, never the scheduler's UTC date; cross-check against the last file in `content/briefs/`. Weekday check: 17 Dec 2026 is a Thursday, 18 Dec a Friday.
-Drafting recipe: Exec 250-290 words, mirrored verbatim into `exec`; Implications 650-760 across three subsections; event summaries ~50-60 words, impacts 5-10; 15-28 sources, ≥6 categories, none above half, each with `category`; cite only pages opened or seen this run. Blocked: CENTCOM, en-hrana.org, UKMTO, gov.il, state.gov, ReliefWeb, WaPo, New Arab, Chatham House, ISW/CTP, thearabweekly.com, iranhr.net, securitycouncilreport.org, IAEA, idf.il, CNN, apnews.com, thehill.com. Good: Tasnim /en front page (lists dated article URLs); Iran International front page and liveblog /en/liveblog/202612126297 (still live 16 Dec; anchors #2026121xxxxx); Times of Israel previous-day liveblog (offset 100000 for second half); Gulf News /world/mena (live page with timestamped UKMTO, Saudi coalition, Iraq items); Al Jazeera /news/ index and daily "iran-war-live" liveblog (thin); TASS /situation-around-the-strait-of-hormuz (undated list; open items); hormuz.now/oil; tradingeconomics.com/commodity/brent-crude-oil (TE narrative text can contradict its own price; use the quoted price). Weak/date traps: WebSearch returns older items for HRANA (none since Nov), China MFA, Kremlin (none located Dec), Bessent, think tanks (none found Days 290-293), Iran internet.
+Last updated by: morning brief 2026-12-21 (Day 297)
+Last brief day: 297
+Last brief date: 2026-12-21
+Gap note: no brief for Day 207 (2026-09-22), Day 271 (2026-11-25) or Days 294-296 (2026-12-18 to 12-20). Day 297 carried Days 294-296 with `gap_acknowledged: true`.
+Day-count rule: Day N = (Taipei date − 2026-02-28) + 1. Take the date from Taipei time, never the scheduler's UTC date; cross-check against the last file in `content/briefs/`. Weekday check: 21 Dec 2026 is a Monday, 22 Dec a Tuesday.
+Drafting recipe: Exec 250-290 words, mirrored verbatim into `exec`; Implications 650-760 across three subsections; event summaries ~50-60 words, impacts 5-10; 15-28 sources, ≥6 categories, none above half, each with `category`; cite only pages opened or seen this run. Blocked: CENTCOM, en-hrana.org, UKMTO, gov.il, state.gov, ReliefWeb, WaPo, New Arab, Chatham House, ISW/CTP, thearabweekly.com, iranhr.net, securitycouncilreport.org, IAEA, idf.il, CNN, apnews.com, thehill.com. Good: Tasnim /en front page (dated article URLs); Iran International front page and liveblog /en/liveblog/202612126297 (still live 21 Dec; anchors mostly missing in fetch); Gulf News /world/mena (daily live pages with coalition, Saudi Energy Ministry, Iraqi, UKMTO, Brent items; CENTCOM blockade figures; analyst pieces); Al Jazeera /news/ index and daily "iran-war-live" liveblog (thin); Times of Israel previous-day liveblog (truncated at 100000; use offset); TASS /situation-around-the-strait-of-hormuz; hormuz.now/oil; tradingeconomics.com/commodity/brent-crude-oil. Weak/date traps: WebSearch returns older items for HRANA (none since Oct annual), China MFA (none since Aug), Kremlin, Jurf al-Sakhar (nothing after 15 Dec), Pakistan FO, Senate votes, think tanks (Washington Institute latest Sept).
 
 ## Current war status
 
-**DAY 293 (17 DEC): IRAN'S ARMY THREATENS PRE-EMPTIVE STRIKES ON US SHIPS; TANKER ATTACKS SPREAD TO BASRA, RAS AL-KHAFJI, DJIBOUTI; IRAQ RINGS JURF AL-SAKHAR; ISRAELI SHELL KILLS 4 UN PEACEKEEPERS.** Pourdastan (army Strategic Studies Center; Tasnim, Gulf News, TASS): "will definitely organize offensive operations" if blockade continues, "near future"; no ship crosses without Iranian authorisation. No attack on US ship; no US response. IRGC Navy: four unnamed tankers on fire (two STS east, two mines west), "new phase" with legal action against owners/captains after leaving; Army: AIS-off tanker mined in "prohibited area"; third US drone boat detailed (US unconfirmed). UKMTO: projectile debris, minor deck damage near Hormuz; tanker hit 96nm E of Ras al-Khafji (engine-room fire); LILAC (Dominica) sunk 33nm NE Djibouti, 4 of 23 missing, Vanguard Tech "likely" Houthi. Iraq: drones hit two foreign tankers W of Basra; Baghdad links to disarmament push; forces surround Jurf al-Sakhar, Ninth Armored Division ordered toward it, refusers "outlaws", Coordination Framework emergency meeting; no KH response. Saudi: cruise missile at Riyadh downed; al-Maliki (17 Dec): Houthi projectile hit Jazan power plant, response warned; Houthis claim Saudi strikes on Sanaa/Mokha/Hazm/Taiz, 15 killed in Dhaleh; US embassy Riyadh alert. Israel: shell hit UNDOF post in southern Syria, 4 Nepalese killed, 12 wounded; Eisenkot probe, "deep regret"; Guterres, Nepal, Syria, Turkiye condemn. Liberman-Hegseth call, to meet; 938 West Bank units approved; Katz/Smotrich accuse Eisenkot of blocking Iran strike; his party would back joint strikes; Mar-a-Lago "next week", undated. US: Bessent regime "dead"; Trump (Reuters): Xi wants war over, opposes Iranian bomb; Wright: Iran exports/revenue zero, Gulf flows near pre-crisis; first conscientious-objector discharge. Iran: Pezeshkian open to dialogue, won't bow, "neither war nor peace"; Araghchi: sanctions "doomed to fail", raps US envoy Issa on Lebanon; Larijani: missiles stronger. UNGA Iran rights resolution 77-27-67. Direction **ESCALATING**; 7-day risk **CRITICAL**; spillover **CRITICAL**; probability **3 (=)**.
+**DAY 297 (21 DEC; carries 18-20 DEC): IRGC PROMISES "MULTI-PRONGED" BLOCKADE-BREAK; SHIPS BURN IN HORMUZ AND OFF SOHAR; HOUTHIS HIT JEDDAH AND JAZAN; EISENKOT-TRUMP AT MAR-A-LAGO 22 DEC.** IRGC spokesman Mohebbi (Fars): "soon", planned multi-pronged operation; "crushing response"; host states of US bases face retaliation; 90+ US drones downed/captured claim. Deputy commander Izadi: "at the appropriate time", needs wartime commander's authorisation. Abdollahi: "replenished everything we fired". Akraminia: can hit US interests beyond West Asia. No attack on a US ship. CENTCOM: 174 redirected, 7 disabled, 122 humanitarian passages; USS Carl M. Levin in Arabian Sea. UKMTO: tanker (bow) and bulk carrier (starboard quarter) on fire in Hormuz 20 Dec, no casualties; tanker hit 8nm N of Sohar 21 Dec; tanker hit 22.5nm S of Al Faw 20 Dec. IRGC: four tankers hit in STS transfers since 19 Dec, two on mines ("no flag is a shield"); Al Jazeera: IRGC claimed at least eight on 17 Dec. AFP: ~200 attacks, no confirmed mine strike; BIMCO/Orbital Risk/Kpler: drones and missiles. Iraq: drone targeted SHT2 near Khor al-Zubair; RUHA GAS hit at Ras Isa 19 Dec. Saudi/Yemen: coalition says Houthi drone hit Khazeen gas co, Jeddah (no injuries), "firm response"; Jazan port pier attack killed Filipino worker, 2 hurt; Houthis claim 146 Saudi airstrikes/24h, 9 killed; 10 killed in Sanaa; Houthis claim Jeddah and East-West pipeline strikes. Israel: Eisenkot-Trump Tuesday, same-day trip; Eisenkot prioritises uranium removal over regime change; Netanyahu says Eisenkot/Liberman cancelled strike he ordered 12 days earlier; Tel Aviv right-wing riots, 43 police hurt; Golan vs Netanyahu. Rubio: Hormuz "80%" restored, "no closer" to resolution. Senate failed to advance $1.15T defence bill (Democrats want Iran limits). Iran: third nationwide shutdown 22 Dec, gas shortfall 130 mcm/day; Bovard oil minister (246 votes); Pezeshkian alternative export routes; Safadasht car blast killed two (Tasnim: assassination); budget bill delayed. Gharibabadi: no warships through Hormuz; some Indian ships allowed. Baqaei: UAE "must answer"; Araghchi: will never bow. Lebanon: rally shooting 1 killed, 23 hurt; Salam referendum proposal; Qassem "no limits"; Macron to UNIFIL. Direction **ESCALATING**; 7-day risk **CRITICAL**; spillover **CRITICAL**; probability **3 (=)**.
 
-Prior cycles: Day 292, Rezaei "first order" to break blockade; Araghchi two-day plan; Al Kharsaah struck; Iraq dissolved three KH brigades; Kallas EU reset. Day 291, IRGC claimed failed US strike on Hengam, hit Kuwait's Ali Al Salem; Trump "may go offensive". Day 290, Axios: strikes weighed; EU-GCC 67-country no-tolls pledge. Day 288, Trump deferred to January. Day 287, Eisenkot sworn in 58-50. Day 283, F-16 lost to US targeting error. Day 251, Democrats took both houses.
+Prior cycles: Day 293, army (Pourdastan) pre-emption threat; LILAC sunk off Djibouti; Jurf al-Sakhar ringed; 4 UNDOF killed by Israeli shell. Day 292, Rezaei "first order"; Araghchi two-day plan. Day 291, IRGC hit Kuwait's Ali Al Salem. Day 290, EU-GCC no-tolls pledge. Day 288, Trump deferred to January. Day 287, Eisenkot sworn in 58-50. Day 251, Democrats took both houses.
 
 ## Cumulative state
 
-- Casualties (Day 293): **US 23 KIA / 865 WIA** (DCAS 15/417 + 8/448), +0, 77th cycle with no disclosure statement; held apart: CBS 11/12 split, 18 (Hegseth; Trump chart), Port Shuaiba 6/43. Aircraft: 82 lost or damaged (Iran claims unverified). **Israel 58 / 8,679+**, +0 (West Bank soldier injury held apart). **Iran 3,559 official / HRANA 3,636+ / 27,400+ WIA**, +0; held apart: Darzi 5,000+, Mousavi ~7,200, Red Crescent 428 children; HRANA 4,555 named protest dead vs govt 3,038. **Other 3,719+ / 11,239+**, +0. Held apart: UNDOF 4 killed/12 wounded (Syria, Israeli fire); LILAC 4 missing; Dhaleh 15 and Saada 6 (Houthi claims); MSV Emirates 5 (2 missing); UKMTO 123 at sea; UN 1,600+ Yemen; Lebanon parallel MoH 4,389 to 30 Oct. Executions: UN ≥770 in 2026; HRANA ≥2,003 (to 8 Oct).
-- Hormuz: hormuz.now **19 tanker crossings in 7 days, 2.7/day vs 47.6** (16 Dec 23:12 UTC; was 4.7); tonnage 0.4% (PortWatch to 13 Dec); **0 LNG/LPG in 7 days**, 2 LNG in 30; Ras Laffan 17%, Fujairah exports 89%, calls 70% (to 11 Dec). Named hits: MT Glasgow, Desh Viraat, Fogas, Umm Slal, CAPTAIN LEON, Al Kharsaah, Pure Point; LILAC sunk (Red Sea). Iranian claimed mined/burning tankers since 7 Dec: ~27, mostly unnamed. PGSA Israel-port ban from 1 Jan; IRGC "new phase" legal threats to crews.
-- Energy: **Brent ~$86.4** (16 Dec, +~4% from four-month low; TE still "broadly bearish"); US SPR lowest since 1982. Qatar LNG force majeure to end-December.
-- Iran economy: rial ~3m/$; seaborne exports ~zero (US) vs "still selling" (Iran); closure days by gas; schools online to 21 Dec; resistance-economy package.
-- Yemen/Saudi: Riyadh towers hit 3, 6, 9 Dec; Jazan power plant hit 17 Dec (coalition), response warned; Houthi claims Jeddah/Jubail; Houthis report Saudi strikes; Red Sea sinking.
-- Israel: Eisenkot government (58-50); Liberman defence, Lapid FM; Oct 7 inquiry; UNDOF incident; settlement approvals; right-wing attacks over Iran strike.
-- US politics: stopgap to March; Duckworth amendment vs veto threat; new Congress 3 Jan; first CO discharge.
-- Iran internal/nuclear: ~440 kg 60%, unaccounted; Mojtaba unseen; chemical-weapons claims (Iran denies); internet disruptions reported.
-- Diplomacy: Araghchi two-day plan (no US reply); Rezaei seven conditions, Vance letter unanswered; Pezeshkian "open to dialogue"; Trump: Xi wants war over; UNGA rights resolution.
+- Casualties (Day 297): **US 23 KIA / 865 WIA** (DCAS 15/417 + 8/448), +0, 78th cycle with no disclosure statement; held apart: CBS 11/12 split, 18 (Hegseth; Trump chart), Port Shuaiba 6/43. Aircraft: 82 lost or damaged. **Israel 58 / 8,679+**, +0 (Tel Aviv riot injuries held apart). **Iran 3,559 official / HRANA 3,636+ / 27,400+ WIA**, +0; held apart: Safadasht 2, Pakistanis 4 (Sistan-Baluchistan), Darzi 5,000+, Mousavi ~7,200; HRANA 4,555 named protest dead. **Other 3,720+ / 11,241+** (+1/+2 Jazan port). Held apart: Houthi claims (Sanaa 10/33; 9 in 146 strikes; Dhaleh 15); Beirut rally 1/23; UNDOF 4/12; LILAC 4 missing; IMO 27 seafarer deaths since March. Executions: UN ≥770 in 2026; HRANA ≥2,003 (to 8 Oct).
+- Hormuz: hormuz.now **21 tanker crossings in 7 days, 3.0/day vs 47.6** (21 Dec; was 2.7); tonnage 0.4%; **1 LPG, 0 LNG in 7 days**, 1 LNG in 30; Ras Laffan 17%, Fujairah calls 70%. Rubio "80%"; Kpler ~58% oil flows 10-16 Dec; Vortexa ~60% early Dec; ~1 in 5 shuttle tankers hit; insurance up to 40x ($6-10m/voyage). STS moving toward India's west coast.
+- Energy: **Brent ~$90.8** (21 Dec; +~6% week; four-month low ~$83 earlier in Dec). Qatar LNG force majeure to end-December.
+- Iran economy: gas shortfall 130 mcm/day, 11 provinces at risk; third shutdown; economy -10.8% in six months (Iran Intl); seaborne exports ~zero (US) vs alternative routes (Iran).
+- Yemen/Saudi: Jeddah gas co, Jazan port/power plant hit; coalition promises response; Saudi air campaign heavy; Red Sea sinking (LILAC).
+- Israel: Eisenkot government; right-wing street violence; Netanyahu campaigns for strike from opposition.
+- US politics: defence bill stalled in Senate; new Congress 3 Jan; Jeffries opposes $7bn arms sale.
+- Iran internal/nuclear: ~440 kg 60%, unaccounted; Mount Kolang/"Pickaxe" threats; assassination-style blasts.
+- Diplomacy: no mediator movement located; Gharibabadi in India; Pakistan PM in Oman; no US reply to two-day plan.
 - China/Russia: no official statement located; TASS relays only.
-- Lebanon: Hezbollah protests, Sunday rally; Salam "stand firm"; Araghchi vs US envoy Issa; UNIFIL ends 31 Dec. Iraq: KH brigades dissolved; Jurf al-Sakhar encircled.
+- Lebanon: Hezbollah protest movement, rally shooting, referendum idea; UNIFIL ends 31 Dec. Iraq: Jurf al-Sakhar outcome not located; KH brigades dissolved.
 - Taiwan: LNG zero by AIS; supplementary budget unpassed.
 
 ## Active deadlines
 
-- **CRITICAL: blockade-break order + army pre-emption threat**: watch first naval contact, CENTCOM response, drone-boat confirmation.
-- **CRITICAL: Jurf al-Sakhar**: deadline for KH fighters; armoured division moving; Coordination Framework.
-- **CRITICAL: Trump-Eisenkot, Mar-a-Lago "next week"** (undated); Liberman-Hegseth meeting.
-- **CRITICAL: Saudi-Houthi**: coalition response to Jazan; Red Sea sinkings.
-- **CRITICAL: mine/projectile loop and IRGC legal "new phase"**; PGSA ban 1 Jan.
-- **CRITICAL: Iran's energy cliff**: closure days, gas network.
-- **Two-day plan**: any US reply.
-- **Dated**: UK spy case remand (18 Dec); Hezbollah rally (Sun 20 Dec); UTJ clause (~20 Dec); schools to 21 Dec; protest anniversary (28 Dec); UNIFIL ends, Qatar force majeure (31 Dec); PGSA ban (1 Jan); new Congress (3 Jan); Iran CAA warning (10 Jan); CR to March.
-- CARRIED, low activity: IAEA Board follow-up; Gulf cable threat; Taiwan budget; UNDOF probe.
+- **CRITICAL: Eisenkot-Trump, Mar-a-Lago, Tue 22 Dec** (4 p.m. local): strike/uranium framing; Trump's new-year decision.
+- **CRITICAL: IRGC "multi-pronged" blockade-break**: first naval contact; CENTCOM response; host-state (UAE) threats.
+- **CRITICAL: Saudi-Houthi**: coalition "firm response" to Jeddah/Jazan.
+- **CRITICAL: Iran energy cliff**: shutdown 22 Dec; budget bill next week.
+- **CRITICAL: ship attacks/mine-claim loop**; PGSA Israel-port ban 1 Jan.
+- **Dated**: protest anniversary (28 Dec); UNIFIL ends, Qatar force majeure (31 Dec); PGSA ban (1 Jan); new Congress (3 Jan); Iran CAA warning (10 Jan); CR to March.
+- CARRIED, low activity: Jurf al-Sakhar; two-day plan; IAEA follow-up; UNDOF probe; Taiwan budget.
 
 ## Ceasefire probabilities
 
-- 30-day ceasefire/deal: **3%** (held Day 293: two Iranian services threaten US ships; US declaratory only; Pezeshkian/Xi signals are not a channel; no reply to two-day plan). Renewed US/Israeli strike campaign: **elevated** for 7-14 days; naval incident the likeliest trigger; brakes: Trump's after-new-year line, Saudi pressure, Eisenkot caution, Congress.
+- 30-day ceasefire/deal: **3%** (held Day 297: IRGC threat now institutional; Rubio "no closer"; no mediator move). Renewed US/Israeli strike campaign: **elevated** for 7-14 days; Mar-a-Lago and a naval incident the likeliest triggers; brakes: Eisenkot/Liberman caution, Trump's after-new-year line, Saudi pressure, Congress.
 
 ## Standing analytical priors (§3.5.6)
 
-- **Blockade-as-trigger (Day 267):** strengthened Days 292-293; army joins IRGC threat.
-- **Claim-inflation; Mines-as-enforcement (Day 260):** both hold; Day 293 adds legal/jurisdictional claim on crews after exit.
-- **Coalition-clock (Day 273):** governing phase; right-wing attacks over Iran strike; UNDOF probe.
-- **Security-establishment-restraint (Day 270):** holds; tested by Mar-a-Lago, Liberman-Hegseth.
-- **Deniable-host-strikes (Day 273); Retaliation-map-widening (Day 267):** strong; Basra, Ras al-Khafji, Djibouti.
-- **AIS-floor (Day 279):** holds; visible flow 2.7/day while hits continue.
-- **Energy-infrastructure threat; Second-chokepoint (Day 262):** strengthened; LILAC sunk, Jazan power plant.
-- **Economic-coercion-substitutes:** holds; Bessent/Wright vs Araghchi "doomed to fail".
-- **Sequencing-wall:** holds.
-- **Reconstitution / China-Russia resupply:** holds. **Interceptor asymmetry:** worsening.
-- **Undisclosed-war:** holds; 77 cycles; no US word on drone boats.
-- **Land-route-squeeze (Day 274); Mediator-as-co-belligerent (Day 276):** held.
-- **Toll-institutionalization (Day 45):** contested; PGSA ban and IRGC legal regime vs 67-country pledge.
-- **Oil-priced-as-surplus vs gas-shut (Day 263):** holds; one-day crude bounce.
-- **Proxy-erosion (Day 282):** under live test in Iraq (encirclement vs drone attacks on SOMO tankers); mixed in Lebanon.
+- **Blockade-as-trigger (Day 267):** strengthened; IRGC spokesman and deputy chief join.
+- **Claim-inflation; Mines-as-enforcement (Day 260):** claim-inflation strengthened; mine claims openly disputed (AFP, BIMCO); legal/permission regime persists.
+- **Security-establishment-restraint (Day 270):** holds; Netanyahu says strike cancelled; tested at Mar-a-Lago.
+- **Coalition-clock (Day 273):** governing phase under street pressure from the right.
+- **Deniable-host-strikes (Day 273); Retaliation-map-widening (Day 267):** strong; UAE named; Sohar, Al Faw, Jeddah.
+- **AIS-floor (Day 279):** holds; 3.0/day vs Rubio's 80%.
+- **Energy-infrastructure threat; Second-chokepoint (Day 262):** strengthened; Jeddah gas, Jazan port.
+- **Economic-coercion-substitutes:** holds; Iran shutdowns vs no channel.
+- **Oil-priced-as-surplus vs gas-shut (Day 263):** surplus half weakening (Brent ~$90.8); gas-shut holds.
+- **Reconstitution / China-Russia resupply:** Abdollahi claim (unverified). **Interceptor asymmetry:** worsening.
+- **Toll-institutionalization (Day 45):** evolving into access-by-permission (Gharibabadi, Indian ships).
+- **Undisclosed-war:** holds; 78 cycles.
+- **Sequencing-wall; Land-route-squeeze (Day 274); Mediator-as-co-belligerent (Day 276); Proxy-erosion (Day 282):** held; Iraq outcome unknown.
 - **Retired:** mutual-off-ramp on incidents (Day 283); caretaker-risk (Day 287).
-- **Also holding:** short-war-decision; proportional-reply; mediator-pleads; arguing-to-third-parties; deterrence-instead-of-deal; contested-count; Lebanon gap; mine clearance; Israel's independence; Taiwan appropriation, utility-balance-sheet and cable-exposure priors.
+- **Also holding:** short-war-decision; proportional-reply; mediator-pleads; arguing-to-third-parties; deterrence-instead-of-deal; contested-count; Lebanon gap; mine clearance; Israel's independence (now a brake); Taiwan appropriation, utility-balance-sheet and cable-exposure priors.
 
 ## What to watch tomorrow
 
-- **Sea/US**: first Iranian action against a US ship; CENTCOM on drone boats; names for IRGC-claimed tankers; LILAC search; JMIC/UKMTO weekly; first LNG crossing on AIS.
-- **Iraq**: Jurf al-Sakhar standoff outcome; KH response; further Basra drone attacks.
-- **Gulf/Yemen**: Saudi response for Jazan; Houthi claim for LILAC; airspace closures.
-- **US/Israel**: Mar-a-Lago date; Liberman-Hegseth meeting; UNDOF probe findings.
-- **Diplomacy**: any US reply to two-day plan; Chinese statement after Trump's Xi remark.
-- **Lebanon**: Hezbollah Sunday rally; Beqaa strikes.
-- **Iran**: closure decisions; executions before 28 Dec; internet disruptions.
-- **Energy/Taiwan**: Brent vs ~$86.4; QatarEnergy update; Taiwan budget.
+- **US/Israel**: Mar-a-Lago readouts; any strike decision language; Netanyahu reaction.
+- **Sea/US**: IRGC operation against blockade; CENTCOM updates; names for burning tankers; first LNG crossing on AIS.
+- **Gulf/Yemen**: coalition response to Jeddah/Jazan; Houthi Red Sea attacks.
+- **Iraq**: Jurf al-Sakhar; Basra/Khor al-Zubair drones.
+- **Iran**: shutdown effects; budget bill; executions before 28 Dec anniversary; Safadasht attribution.
+- **Lebanon**: Macron visit; rally-shooting probe; UNIFIL drawdown.
+- **Energy/Taiwan**: Brent vs ~$90.8; QatarEnergy update; Taiwan budget.
 
 ## Evening flash notes
 
