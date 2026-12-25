@@ -244,6 +244,7 @@ import day298 from '@/content/briefs/2026-12-22-day-298.data';
 import day299 from '@/content/briefs/2026-12-23-day-299.data';
 import day300 from '@/content/briefs/2026-12-24-day-300.data';
 import day301 from '@/content/briefs/2026-12-25-day-301.data';
+import day302 from '@/content/briefs/2026-12-26-day-302.data';
 
 export type Implication = { title: string; body: string };
 
@@ -508,6 +509,7 @@ const briefDataBySlug: Record<string, BriefData> = {
   '2026-12-23-day-299': day299,
   '2026-12-24-day-300': day300,
   '2026-12-25-day-301': day301,
+  '2026-12-26-day-302': day302,
 };
 
 export function getBriefData(slug: string): BriefData | null {
